@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tmp/
+.env
+.env.local
+*.log
+.vercel
+.DS_Store
+__pycache__/
+*.pyc

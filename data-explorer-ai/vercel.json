@@ -1,0 +1,18 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/analyze.py": {
+      "maxDuration": 60
+    },
+    "api/upload.ts": {
+      "maxDuration": 30
+    },
+    "api/report.ts": {
+      "maxDuration": 60
+    }
+  }
+}
