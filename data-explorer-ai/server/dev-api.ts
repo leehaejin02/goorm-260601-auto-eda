@@ -82,16 +82,20 @@ app.post('/api/upload', express.raw({ type: '*/*', limit: '10mb' }), (req, res) 
   }
 });
 
-app.post('/api/analyze', async (req, res) => {
+app.post('/api/analyze', express.json({ limit: '11mb' }), async (req, res) => {
   try {
-    const { sessionId } = req.body as { sessionId?: string };
+    const { sessionId, csvContent } = req.body as { sessionId?: string; csvContent?: string };
     if (!sessionId) {
       return res.status(400).json({ error: 'sessionId is required' });
     }
 
+    ensureTmpDir();
     const csvPath = path.join(TMP_DIR, `${sessionId}.csv`);
     if (!fs.existsSync(csvPath)) {
-      return res.status(404).json({ error: 'Session not found. Please upload the file again.' });
+      if (!csvContent?.trim()) {
+        return res.status(404).json({ error: 'Session not found. Please upload the file again.' });
+      }
+      fs.writeFileSync(csvPath, csvContent, 'utf-8');
     }
 
     const pythonCmd = process.platform === 'win32' ? 'python' : 'python3';

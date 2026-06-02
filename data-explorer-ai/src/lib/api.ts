@@ -27,11 +27,11 @@ export async function uploadCsv(file: File): Promise<UploadResponse> {
   return response.json();
 }
 
-export async function analyzeData(sessionId: string): Promise<EDAResult> {
+export async function analyzeData(sessionId: string, csvContent: string): Promise<EDAResult> {
   const response = await fetch(`${API_BASE}/api/analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sessionId }),
+    body: JSON.stringify({ sessionId, csvContent }),
   });
 
   if (!response.ok) {

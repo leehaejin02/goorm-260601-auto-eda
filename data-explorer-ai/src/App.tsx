@@ -23,12 +23,13 @@ export default function App() {
       setStep('uploading');
       setProgress(15);
       setStatusMessage('CSV 파일을 서버에 업로드하고 있습니다.');
+      const csvContent = await file.text();
       const upload = await uploadCsv(file);
 
       setStep('analyzing');
       setProgress(45);
       setStatusMessage('Pandas EDA 엔진으로 데이터를 분석하고 있습니다.');
-      const edaResult = await analyzeData(upload.sessionId);
+      const edaResult = await analyzeData(upload.sessionId, csvContent);
       setEda(edaResult);
 
       setStep('reporting');
