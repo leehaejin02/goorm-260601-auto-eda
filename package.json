@@ -1,0 +1,8 @@
+{
+  "name": "goorm-260601-auto-eda",
+  "private": true,
+  "description": "Vercel deploy wrapper — app lives in data-explorer-ai/",
+  "scripts": {
+    "build": "npm run build --prefix data-explorer-ai"
+  }
+}

@@ -108,7 +108,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'edaResult is required' });
     }
 
-    if (isPlaceholderApiKey(apiKey)) {
+    if (isPlaceholderApiKey(apiKey) || !apiKey) {
       return res.status(200).json(buildFallbackReport(edaResult, 'OPENAI_API_KEY is not configured'));
     }
 
